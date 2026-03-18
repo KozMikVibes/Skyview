@@ -132,6 +132,10 @@ def require_login() -> bool:
     if is_authenticated():
         return True
 
+    # Demo password gate: if the user passed the password gate in main.py, skip OIDC.
+    if st.session_state.get("_demo_authenticated"):
+        return True
+
     # Dev/mock mode: session was pre-populated by main.py — treat as authenticated.
     if "user" in st.session_state and st.session_state.get("_session_resolved"):
         return True

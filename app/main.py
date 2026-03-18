@@ -110,7 +110,7 @@ def _resolve_session() -> None:
     if st.session_state.get("_session_resolved"):
         return
 
-    if USE_MOCK_DATA or APP_ENV == "dev":
+    if USE_MOCK_DATA or APP_ENV == "dev" or st.session_state.get("_demo_authenticated"):
         _inject_dev_session()
     else:
         # Production path — Streamlit native auth (st.login / st.user)
