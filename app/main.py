@@ -76,6 +76,29 @@ def _init_services() -> None:
 # Session resolution
 # ---------------------------------------------------------------------------
 
+def _require_demo_password() -> None:
+    """Block access behind a demo password gate.
+
+    Reads demo_password from st.secrets. If not set, gate is skipped.
+    Stores auth state in session so the check only runs once per session.
+    """
+    demo_pwd = st.secrets.get("demo_password", "")
+    if not demo_pwd:
+        return  # no password configured — skip gate
+    if st.session_state.get("_demo_authenticated"):
+        return
+
+    st.title("🛡️ Skyview")
+    st.caption("Security Operations Dashboard")
+    pwd = st.text_input("Enter demo password", type="password", key="_demo_pwd_input")
+    if pwd == demo_pwd:
+        st.session_state["_demo_authenticated"] = True
+        st.rerun()
+    elif pwd:
+        st.error("Incorrect password.")
+    st.stop()
+
+
 def _resolve_session() -> None:
     """Authenticate the user and populate session state.
 
@@ -158,6 +181,7 @@ def _render_sidebar_identity() -> None:
 # Entry point
 # ---------------------------------------------------------------------------
 
+_require_demo_password()
 _init_services()
 _resolve_session()
 _render_sidebar_identity()
