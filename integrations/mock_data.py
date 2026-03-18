@@ -1,0 +1,347 @@
+from __future__ import annotations
+
+from datetime import datetime, timedelta
+
+
+def get_mock_indicators() -> list[dict]:
+    now = datetime.utcnow()
+    return [
+        {
+            "id": "ind-001",
+            "name": "Malicious IP 185.10.10.10",
+            "description": "Observed in phishing infrastructure",
+            "pattern": "[ipv4-addr:value = '185.10.10.10']",
+            "confidence": 82,
+            "x_opencti_score": 88,
+            "created_at": (now - timedelta(days=1)).isoformat(),
+            "updated_at": now.isoformat(),
+            "observable_value": "185.10.10.10",
+            "indicator_types": ["ipv4-addr"],
+            "sources": ["OTX"],
+            "threat_actors": ["APT29"],
+            "campaigns": ["Winter Spear"],
+            "reports": ["APT29 Credential Phishing Update"],
+            "mitre_techniques": ["T1566.001", "T1071.001"],
+        },
+        {
+            "id": "ind-002",
+            "name": "Suspicious Domain login-secure-example.com",
+            "description": "Credential harvesting domain",
+            "pattern": "[domain-name:value = 'login-secure-example.com']",
+            "confidence": 70,
+            "x_opencti_score": 75,
+            "created_at": (now - timedelta(days=2)).isoformat(),
+            "updated_at": now.isoformat(),
+            "observable_value": "login-secure-example.com",
+            "indicator_types": ["domain-name"],
+            "sources": ["Pulsedive"],
+            "threat_actors": ["Lazarus Group"],
+            "campaigns": ["Cloud Lure"],
+            "reports": ["Suspicious Domain Cluster Report"],
+            "mitre_techniques": ["T1566.002"],
+        },
+        {
+            "id": "ind-003",
+            "name": "Hash a1b2c3d4",
+            "description": "Malware loader hash",
+            "pattern": "[file:hashes.'SHA-256' = 'a1b2c3d4']",
+            "confidence": 91,
+            "x_opencti_score": 93,
+            "created_at": (now - timedelta(hours=6)).isoformat(),
+            "updated_at": now.isoformat(),
+            "observable_value": "a1b2c3d4",
+            "indicator_types": ["file"],
+            "sources": ["ThreatMiner"],
+            "threat_actors": ["APT29"],
+            "campaigns": ["Winter Spear"],
+            "reports": ["Loader Variant Intelligence Note"],
+            "mitre_techniques": ["T1059.001", "T1105"],
+        },
+    ]
+
+
+def get_mock_hunts() -> list[dict]:
+    now = datetime.utcnow()
+    return [
+        {
+            "hunt_id": "hunt-001",
+            "name": "PowerShell Execution Hunt",
+            "hypothesis": "Adversaries using PowerShell for execution",
+            "technique_id": "T1059.001",
+            "owner": "hunter-1",
+            "status": "completed",
+            "created_at": (now - timedelta(days=10)).isoformat(),
+            "completed_at": (now - timedelta(days=8)).isoformat(),
+            "result": "positive",
+            "findings_count": 3,
+            "detection_created": True,
+        },
+        {
+            "hunt_id": "hunt-002",
+            "name": "Ingress Tool Transfer Hunt",
+            "hypothesis": "Adversaries staging tools via HTTP",
+            "technique_id": "T1105",
+            "owner": "hunter-2",
+            "status": "completed",
+            "created_at": (now - timedelta(days=5)).isoformat(),
+            "completed_at": (now - timedelta(days=3)).isoformat(),
+            "result": "negative",
+            "findings_count": 0,
+            "detection_created": False,
+        },
+        {
+            "hunt_id": "hunt-003",
+            "name": "Phishing Link Hunt",
+            "hypothesis": "Spearphishing links in email",
+            "technique_id": "T1566.002",
+            "owner": "hunter-1",
+            "status": "in_progress",
+            "created_at": (now - timedelta(days=2)).isoformat(),
+            "completed_at": None,
+            "result": None,
+            "findings_count": 0,
+            "detection_created": False,
+        },
+        {
+            "hunt_id": "hunt-004",
+            "name": "C2 over HTTP Hunt",
+            "hypothesis": "Adversaries using HTTP for command and control",
+            "technique_id": "T1071.001",
+            "owner": "hunter-2",
+            "status": "in_progress",
+            "created_at": (now - timedelta(days=4)).isoformat(),
+            "completed_at": None,
+            "result": None,
+            "findings_count": 0,
+            "detection_created": False,
+        },
+        {
+            "hunt_id": "hunt-005",
+            "name": "Spearphishing Attachment Hunt",
+            "hypothesis": "Adversaries delivering malware via email attachments",
+            "technique_id": "T1566.001",
+            "owner": "hunter-3",
+            "status": "completed",
+            "created_at": (now - timedelta(days=15)).isoformat(),
+            "completed_at": (now - timedelta(days=12)).isoformat(),
+            "result": "positive",
+            "findings_count": 1,
+            "detection_created": False,
+        },
+        {
+            "hunt_id": "hunt-006",
+            "name": "Credential Dumping Hunt",
+            "hypothesis": "Adversaries dumping credentials from LSASS",
+            "technique_id": "T1003.001",
+            "owner": "hunter-1",
+            "status": "planned",
+            "created_at": (now - timedelta(days=1)).isoformat(),
+            "completed_at": None,
+            "result": None,
+            "findings_count": 0,
+            "detection_created": False,
+        },
+    ]
+
+
+def get_mock_recommended_hunts() -> list[dict]:
+    """Candidate techniques for hunt prioritisation.
+
+    Each record represents a technique that has not yet been fully hunted,
+    with signal counts drawn from intel and incident data.
+    """
+    return [
+        {
+            "technique_id": "T1566.001",
+            "intel_count": 2,
+            "incident_count": 1,
+            "avg_confidence": 82,
+            "already_hunted": True,
+        },
+        {
+            "technique_id": "T1071.001",
+            "intel_count": 1,
+            "incident_count": 1,
+            "avg_confidence": 82,
+            "already_hunted": False,
+        },
+        {
+            "technique_id": "T1059.001",
+            "intel_count": 1,
+            "incident_count": 1,
+            "avg_confidence": 91,
+            "already_hunted": True,
+        },
+        {
+            "technique_id": "T1105",
+            "intel_count": 1,
+            "incident_count": 1,
+            "avg_confidence": 91,
+            "already_hunted": True,
+        },
+        {
+            "technique_id": "T1566.002",
+            "intel_count": 1,
+            "incident_count": 0,
+            "avg_confidence": 70,
+            "already_hunted": True,
+        },
+        {
+            "technique_id": "T1003.001",
+            "intel_count": 0,
+            "incident_count": 0,
+            "avg_confidence": 0,
+            "already_hunted": False,
+        },
+    ]
+
+
+def get_mock_detections() -> list[dict]:
+    return [
+        {"technique_id": "T1059.001", "detection_name": "Suspicious PowerShell Execution"},
+        {"technique_id": "T1566.001", "detection_name": "Phishing Email Attachment"},
+        {"technique_id": "T1071.001", "detection_name": "C2 over HTTP"},
+    ]
+
+
+def get_mock_automation_jobs() -> list[dict]:
+    """Mock automation job records covering all four health categories."""
+    now = datetime.utcnow()
+    return [
+        {
+            "job_name": "OpenCTI Indicator Sync",
+            "source_system": "OpenCTI",
+            "status": "success",
+            "last_run": (now - timedelta(hours=1)).isoformat(),
+            "last_success": (now - timedelta(hours=1)).isoformat(),
+            "duration_seconds": 42,
+            "records_processed": 312,
+            "errors": None,
+            "freshness_threshold_minutes": 120,
+        },
+        {
+            "job_name": "OpenCTI Relationship Sync",
+            "source_system": "OpenCTI",
+            "status": "success",
+            "last_run": (now - timedelta(hours=3)).isoformat(),
+            "last_success": (now - timedelta(hours=3)).isoformat(),
+            "duration_seconds": 18,
+            "records_processed": 87,
+            "errors": None,
+            "freshness_threshold_minutes": 360,
+        },
+        {
+            "job_name": "XSOAR Incident Pull",
+            "source_system": "XSOAR",
+            "status": "failed",
+            "last_run": (now - timedelta(hours=2)).isoformat(),
+            "last_success": (now - timedelta(hours=8)).isoformat(),
+            "duration_seconds": 5,
+            "records_processed": 0,
+            "errors": "Connection timeout after 30s",
+            "freshness_threshold_minutes": 60,
+        },
+        {
+            "job_name": "XSOAR Playbook Status Sync",
+            "source_system": "XSOAR",
+            "status": "success",
+            "last_run": (now - timedelta(hours=6)).isoformat(),
+            "last_success": (now - timedelta(hours=6)).isoformat(),
+            "duration_seconds": 11,
+            "records_processed": 24,
+            "errors": None,
+            "freshness_threshold_minutes": 720,
+        },
+        {
+            "job_name": "EDR Alert Ingestion",
+            "source_system": "EDR",
+            "status": "success",
+            "last_run": (now - timedelta(hours=36)).isoformat(),
+            "last_success": (now - timedelta(hours=36)).isoformat(),
+            "duration_seconds": 95,
+            "records_processed": 1042,
+            "errors": None,
+            "freshness_threshold_minutes": 1440,
+        },
+        {
+            "job_name": "Threat Feed Refresh",
+            "source_system": "Threat Feed",
+            "status": "success",
+            "last_run": (now - timedelta(hours=48)).isoformat(),
+            "last_success": (now - timedelta(hours=48)).isoformat(),
+            "duration_seconds": 210,
+            "records_processed": 5500,
+            "errors": None,
+            "freshness_threshold_minutes": 1440,
+        },
+        {
+            "job_name": "Cache Warm-up",
+            "source_system": "Cache",
+            "status": "failed",
+            "last_run": (now - timedelta(minutes=30)).isoformat(),
+            "last_success": (now - timedelta(hours=2)).isoformat(),
+            "duration_seconds": 3,
+            "records_processed": 0,
+            "errors": "Redis connection refused",
+            "freshness_threshold_minutes": 30,
+        },
+        {
+            "job_name": "SIEM Log Forwarder",
+            "source_system": "SIEM",
+            "status": None,
+            "last_run": None,
+            "last_success": None,
+            "duration_seconds": None,
+            "records_processed": None,
+            "errors": None,
+            "freshness_threshold_minutes": None,
+        },
+    ]
+
+
+def get_mock_incidents() -> list[dict]:
+    now = datetime.utcnow()
+    return [
+        {
+            "id": "inc-001",
+            "name": "Suspicious PowerShell on FIN-WS01",
+            "severity": "high",
+            "status": "active",
+            "sourceBrand": "Cortex XDR",
+            "owner": "Mik",
+            "created": (now - timedelta(hours=8)).isoformat(),
+            "closed": None,
+            "mttd_minutes": 12,
+            "mttr_minutes": None,
+            "mitre_techniques": ["T1059.001"],
+            "alert_source": "BIOC",
+        },
+        {
+            "id": "inc-002",
+            "name": "Credential phishing callback detected",
+            "severity": "critical",
+            "status": "active",
+            "sourceBrand": "Email Gateway",
+            "owner": "SOC Tier 2",
+            "created": (now - timedelta(hours=18)).isoformat(),
+            "closed": None,
+            "mttd_minutes": 7,
+            "mttr_minutes": None,
+            "mitre_techniques": ["T1566.001", "T1071.001"],
+            "alert_source": "Mail Security",
+        },
+        {
+            "id": "inc-003",
+            "name": "Malware loader quarantined",
+            "severity": "medium",
+            "status": "closed",
+            "sourceBrand": "Cortex XDR",
+            "owner": "Automation",
+            "created": (now - timedelta(days=1, hours=2)).isoformat(),
+            "closed": (now - timedelta(hours=12)).isoformat(),
+            "mttd_minutes": 5,
+            "mttr_minutes": 120,
+            "mitre_techniques": ["T1105"],
+            "alert_source": "EDR Analytics",
+        },
+    ]

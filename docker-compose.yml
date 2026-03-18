@@ -1,0 +1,11 @@
+version: '3.9'
+
+services:
+  soc-intel-dashboard:
+    build: .
+    container_name: soc-intel-dashboard
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    restart: unless-stopped

@@ -1,0 +1,19 @@
+# Secrets — never commit
+.streamlit/secrets.toml
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-linux/
+
+# Data / cache
+data/cache/
+data/audit.log
+
+# Hypothesis
+.hypothesis/
+
+# pytest
+.pytest_cache/
