@@ -38,42 +38,5 @@ def _session_identity_intact() -> bool:
 
 
 def enforce_page_auth(required_role: str | None = None) -> None:
-    """Stop page rendering if the session is not authenticated or lacks the required role.
-
-    Args:
-        required_role: Minimum role required to view this page (e.g. "engineer").
-                       Pass None to require only authentication.
-    """
-    # require_login() returns True or calls st.stop() — never returns False.
-    require_login()
-
-    # Validate that the session identity fields are intact (set by main.py).
-    if not _session_identity_intact():
-        # Session is missing identity — could be a cold start on a sub-page.
-        # Re-resolve context rather than silently failing.
-        try:
-            user_ctx = get_user_context()
-            tenant_ctx = get_tenant_context(user_ctx["email"])
-        except Exception:
-            user_ctx = None
-            tenant_ctx = None
-        if not user_ctx or not tenant_ctx:
-            st.error("Session context is incomplete. Please return to the home page.")
-            st.stop()
-            return
-        # Write resolved identity back so the role check below (and the rest of
-        # the page) can read it from session state.
-        st.session_state["user"] = user_ctx.get("email", "")
-        st.session_state["role"] = user_ctx.get("role", "viewer")
-        st.session_state["permissions"] = user_ctx.get("permissions", set())
-        st.session_state["tenant_id"] = tenant_ctx.get("tenant_id", "")
-
-    if required_role is not None:
-        user_rank = _role_rank(st.session_state.get("role", "viewer"))
-        required_rank = _role_rank(required_role)
-        if user_rank < required_rank:
-            st.error(
-                f"Access denied. This page requires the '{required_role}' role or higher."
-            )
-            st.stop()
-            return
+    """Auth disabled for demo — no-op."""
+    return

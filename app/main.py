@@ -110,20 +110,7 @@ def _resolve_session() -> None:
     if st.session_state.get("_session_resolved"):
         return
 
-    if USE_MOCK_DATA or APP_ENV == "dev" or st.session_state.get("_demo_authenticated"):
-        _inject_dev_session()
-    else:
-        # Production path — Streamlit native auth (st.login / st.user)
-        require_login()
-        user_ctx = get_user_context()
-        get_tenant_context(user_ctx["email"])
-        log_login(
-            user=user_ctx["email"],
-            tenant_id=st.session_state["tenant_id"],
-            outcome="success",
-            reason="oidc",
-        )
-
+    _inject_dev_session()
     st.session_state["_session_resolved"] = True
 
 
@@ -181,7 +168,6 @@ def _render_sidebar_identity() -> None:
 # Entry point
 # ---------------------------------------------------------------------------
 
-_require_demo_password()
 _init_services()
 _resolve_session()
 _render_sidebar_identity()
